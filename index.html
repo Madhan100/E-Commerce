@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madhan Electronics & Home Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        Sky Store🛒
+    </header>
+
+    <!-- Navigation -->
+    <div class="top-nav">
+        <div class="left-links">
+            <a href="#" id="homeLink">🏠 Home</a>
+            <a href="#">ℹ️ About Us</a>
+            <a href="#">📞 Contact</a>
+        </div>
+        <div class="right-links">
+            <a href="#" id="cartLink">🛒 Cart (<span id="cartCount">0</span>)</a>
+            <a href="login.html">👤 Login</a>
+            
+        </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-section">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search for products...">
+            <button id="searchButton">🔍 Search</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Sidebar with Categories -->
+        <aside class="sidebar">
+            <h3>📂 Categories</h3>
+            
+            <!-- All Products Link -->
+            <div class="main-category">
+                <a href="#" class="main-category-header" data-category="all">
+                    <span class="toggle-icon">🌟</span> All Products
+                </a>
+            </div>
+            
+            <!-- Electronics Categories -->
+            <div class="main-category">
+                <div class="main-category-header">
+                    <span class="toggle-icon">📱</span> Electronics
+                </div>
+                <ul class="subcategory-list">
+                    <li><a href="#" data-category="smartphone">📱 Smartphones</a></li>
+                    <li><a href="#" data-category="laptop">💻 Laptops</a></li>
+                    <li><a href="#" data-category="television">📺 Televisions</a></li>
+                    <li><a href="#" data-category="camera">📷 Cameras</a></li>
+                    <li><a href="#" data-category="gaming">🎮 Gaming</a></li>
+              
+                </ul>
+            </div>
+            
+            <!-- Home Appliances Categories -->
+            <div class="main-category">
+                <div class="main-category-header">
+                    <span class="toggle-icon">🏠</span> Home Appliances
+                </div>
+                <ul class="subcategory-list">
+                    <li><a href="#" data-category="refrigerator">❄️ Refrigerators</a></li>
+                    <li><a href="#" data-category="washing">🌀 Washing Machines</a></li>
+                    <li><a href="#" data-category="air conditioner">🔥 Air Conditioners</a></li>
+                    <li><a href="#" data-category="kitchen">🍳 Kitchen Appliances</a></li>
+                    <li><a href="#" data-category="cleaning">🧹 Cleaning</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Products Area -->
+        <main class="content-area">
+            <div class="category-header">
+                <h2 id="categoryTitle">🌟 All Products</h2>
+                <p id="categoryDescription">Browse our complete collection of Electronics and Home Appliances</p>
+            </div>
+
+            <!-- Products Grid - 3 products per row -->
+            <div class="products" id="productsContainer">
+                <!-- Product cards will be displayed here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Madhan Store</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 Madhan Electronics & Home Store. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🛒 Shopping Cart</h3>
+                <button class="close-modal" id="closeCart">×</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be displayed here -->
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="checkout-btn" id="checkoutButton">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Customer Details Modal -->
+    <div class="modal" id="customerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>👤 Customer Details</h3>
+                <button class="close-modal" id="closeCustomer">×</button>
+            </div>
+            <div class="customer-details">
+                <div class="form-group">
+                    <label for="customerName">Full Name *</label>
+                    <input type="text" id="customerName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email Address *</label>
+                    <input type="email" id="customerEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number *</label>
+                    <input type="tel" id="customerPhone" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerAddress">Delivery Address *</label>
+                    <textarea id="customerAddress" placeholder="Enter your complete delivery address" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="customerCity">City *</label>
+                    <input type="text" id="customerCity" placeholder="Enter your city" required>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="customerState">State *</label>
+                        <input type="text" id="customerState" placeholder="Enter your state" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="customerPincode">Pincode *</label>
+                        <input type="text" id="customerPincode" placeholder="Pincode" required>
+                    </div>
+                </div>
+            </div>
+            <div class="payment-footer">
+                <button class="back-btn" id="backToCartFromCustomer">Back to Cart</button>
+                <button class="pay-btn" id="proceedToPayment">Proceed to Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💳 Payment Method</h3>
+                <button class="close-modal" id="closePayment">×</button>
+            </div>
+            <div class="payment-methods">
+                <div class="payment-method" data-method="card">
+                    <input type="radio" name="payment" id="cardPayment" checked>
+                    <label for="cardPayment">💳 Credit/Debit Card</label>
+                </div>
+                <div class="payment-method" data-method="upi">
+                    <input type="radio" name="payment" id="upiPayment">
+                    <label for="upiPayment">📱 UPI Payment</label>
+                </div>
+                <div class="payment-method" data-method="netbanking">
+                    <input type="radio" name="payment" id="netbankingPayment">
+                    <label for="netbankingPayment">🏦 Net Banking</label>
+                </div>
+            </div>
+            
+            <!-- Card Payment Details -->
+            <div class="payment-details active" id="cardDetails">
+                <div class="form-group">
+                    <label for="cardNumber">Card Number</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
+                </div>
+                <div class="form-group">
+                    <label for="cardName">Name on Card</label>
+                    <input type="text" id="cardName" placeholder="John Doe">
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="expiryDate">Expiry Date</label>
+                        <input type="text" id="expiryDate" placeholder="MM/YY">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" placeholder="123">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- UPI Payment Details -->
+            <div class="payment-details" id="upiDetails">
+                <div class="form-group">
+                    <label for="upiId">UPI ID</label>
+                    <input type="text" id="upiId" placeholder="yourname@upi">
+                </div>
+            </div>
+            
+            <!-- Net Banking Details -->
+            <div class="payment-details" id="netbankingDetails">
+                <div class="form-group">
+                    <label for="bankSelect">Select Bank</label>
+                    <select id="bankSelect" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                        <option value="">-- Select Bank --</option>
+                        <option value="sbi">State Bank of India</option>
+                        <option value="hdfc">HDFC Bank</option>
+                        <option value="icici">ICICI Bank</option>
+                        <option value="axis">Axis Bank</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="payment-footer">
+                <button class="back-btn" id="backToCustomer">Back to Details</button>
+                <button class="pay-btn" id="payNowButton">Pay Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="modal" id="orderSuccessModal">
+        <div class="modal-content">
+            <div class="order-success">
+                <div class="order-success-icon">✅</div>
+                <h3>Order Placed Successfully!</h3>
+                <p>Thank you for your purchase. Your order will be delivered soon.</p>
+                <p><strong>Order ID: #<span id="orderId">12345</span></strong></p>
+                <p><strong>Delivery to: <span id="deliveryAddress"></span></strong></p>
+                <button class="checkout-btn" id="continueShopping" style="margin-top: 20px;">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        ✅ Item added to cart!
+    </div>
+
+    <script>
+        // Product Data - Easy to understand and modify
+        const products = [
+            // Electronics
+            { id: 1, name: "Apple iPhone 15 Pro", category: "smartphone", price: 124999, image: "https://www.apple.com/newsroom/images/2023/09/apple-unveils-iphone-15-pro-and-iphone-15-pro-max/article/Apple-iPhone-15-Pro-lineup-hero-230912_Full-Bleed-Image.jpg.large.jpg" },
+            { id: 2, name: "Samsung Galaxy S24 Ultra", category: "smartphone", price: 134999, image: "https://images.samsung.com/in/smartphones/galaxy-s24-ultra/images/galaxy-s24-ultra-highlights-color-titanium-orange-back-mo.jpg?imbypass=true" },
+            { id: 3, name: "OnePlus 12R", category: "smartphone", price: 42999, image: "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25287583/DSC06615.jpg?quality=90&strip=all&crop=0.012500000000003,0,99.975,100" },
+            { id: 4, name: "Apple MacBook Air M3", category: "laptop", price: 114999, image: "https://inventstore.in/wp-content/uploads/2024/03/MacBook_Air_13_in_M3_Midnight_PDP_Image_Position_1__en-IN-scaled.webp" },
+            { id: 5, name: "ASUS ROG Gaming Laptop", category: "laptop", price: 124999, image: "https://dlcdnwebimgs.asus.com/files/media/982b43f2-03f0-4780-b552-cf2a58d515bf/v1/images/m-kv_1.webp" },
+            { id: 6, name: "Dell XPS 15", category: "laptop", price: 189999, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcBh-0e4T8Qgl5jKdLVrnVVb8pmKedBLP5Rw&s" },
+            { id: 7, name: "Samsung Neo QLED TV", category: "television", price: 124999, image: "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202204/STV_D3_3885_H-2_1200x768.jpeg?VersionId=oteQlMrNRf1PjEjbfWPA9.kiE0mZMuDO&size=690:388" },
+            { id: 8, name: "LG OLED TV", category: "television", price: 149999, image: "https://www.lg.com/content/dam/channel/wcms/in/images/tvs/oled42c3psa_atr_eail_in_c/gallery/OLED42C3PSA-DZ-02.jpg" },
+            { id: 9, name: "Canon EOS R6", category: "camera", price: 219999, image: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=300&h=200&fit=crop" },
+            { id: 10, name: "PlayStation 5", category: "gaming", price: 54999, image: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=300&h=200&fit=crop" },
+            
+            // Home Appliances
+            { id: 12, name: "LG Refrigerator", category: "refrigerator", price: 34999, image: "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=300&h=200&fit=crop" },
+            { id: 13, name: "Samsung Washing Machine", category: "washing", price: 28999, image: "https://images.samsung.com/is/image/samsung/assets/us/home-appliances/pcds/93789/07/04-Ultra-Capacity.jpg?$420_300_JPG$" },
+            { id: 14, name: "Whirlpool Air Conditioner", category: "air conditioner", price: 45999, image: "https://5.imimg.com/data5/SELLER/Default/2022/8/NL/VX/QP/45040826/whirlpool-air-conditioner-1-5-t3s-500x500.jpg" },
+            { id: 15, name: "Philips Mixer Grinder", category: "kitchen", price: 4999, image: "https://assets.myntassets.com/w_412,q_30,dpr_3,fl_progressive,f_webp/assets/images/23064712/2023/9/9/1a29a0f6-1c17-42a6-a330-d2db0a50c02f1694242761683-Philips-Black-750W-Mixer-Grinder-With-3-Stainless-Steel-Jars-1.jpg" },
+            { id: 16, name: "Dyson Vacuum Cleaner", category: "cleaning", price: 38999, image: "https://atlas-content-cdn.pixelsquid.com/stock-images/dyson-dc48-vacuum-cleaner-B50L2A9-600.jpg" }
+        ];
+
+        // Cart array to store added products
+        let cart = [];
+        let currentFlow = ''; // 'buyNow' or 'checkout'
+
+        // Function to display products
+        function displayProducts(productList) {
+            const productsContainer = document.getElementById('productsContainer');
+            productsContainer.innerHTML = '';
+            
+            productList.forEach(product => {
+                const productCard = `
+                    <div class="card" data-id="${product.id}">
+                        <!-- Card Touch Options -->
+                        <div class="card-touch-options">
+                            <button class="touch-btn add-to-cart-touch" data-id="${product.id}" title="Add to Cart">🛒</button>
+                            <button class="touch-btn buy-now-touch" data-id="${product.id}" title="Buy Now">⚡</button>
+                            <button class="touch-btn quick-view" data-id="${product.id}" title="Quick View">👁️</button>
+                        </div>
+                        
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="card-content">
+                            <h3>${product.name}</h3>
+                            <div class="price">₹${product.price.toLocaleString()}</div>
+                            <div class="card-buttons">
+                                <button class="btn add-to-cart" data-id="${product.id}">Add to Cart</button>
+                                <button class="btn buy-now" data-id="${product.id}">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                productsContainer.innerHTML += productCard;
+            });
+            
+            // Add event listeners to the buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+            
+            document.querySelectorAll('.buy-now').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    buyNow(productId);
+                });
+            });
+            
+            // Add event listeners to touch buttons
+            document.querySelectorAll('.add-to-cart-touch').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+            
+            document.querySelectorAll('.buy-now-touch').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    buyNow(productId);
+                });
+            });
+            
+            document.querySelectorAll('.quick-view').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    quickView(productId);
+                });
+            });
+        }
+
+        // Function to add product to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            // Check if product is already in cart
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1
+                });
+            }
+            
+            updateCartUI();
+            showSuccessMessage();
+        }
+
+        // Function to handle Buy Now
+        function buyNow(productId) {
+            // Clear cart and add only this product
+            cart = [{
+                id: productId,
+                name: products.find(p => p.id === productId).name,
+                price: products.find(p => p.id === productId).price,
+                quantity: 1
+            }];
+            
+            updateCartUI();
+            currentFlow = 'buyNow';
+            
+            // Open customer details modal directly
+            setTimeout(() => {
+                document.getElementById('customerModal').style.display = 'flex';
+            }, 500);
+        }
+
+        // Function for quick view (placeholder)
+        function quickView(productId) {
+            const product = products.find(p => p.id === productId);
+            alert(`Quick View: ${product.name}\nPrice: ₹${product.price.toLocaleString()}\n\nFull details coming soon!`);
+        }
+
+        // Function to update cart UI
+        function updateCartUI() {
+            // Update cart count
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+            
+            // Update cart items
+            const cartItems = document.getElementById('cartItems');
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>Your cart is empty</p>';
+            } else {
+                cart.forEach(item => {
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">₹${item.price.toLocaleString()} x ${item.quantity}</div>
+                            <div class="cart-item-controls">
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn decrease" data-id="${item.id}">-</button>
+                                    <input type="text" class="quantity-input" value="${item.quantity}" readonly>
+                                    <button class="quantity-btn increase" data-id="${item.id}">+</button>
+                                </div>
+                                <button class="remove-btn" data-id="${item.id}" title="Remove Item">🗑️</button>
+                            </div>
+                        </div>
+                        <div>₹${(item.price * item.quantity).toLocaleString()}</div>
+                    `;
+                    cartItems.appendChild(cartItem);
+                });
+                
+                // Add event listeners to quantity controls
+                document.querySelectorAll('.quantity-btn.increase').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const productId = parseInt(this.getAttribute('data-id'));
+                        increaseQuantity(productId);
+                    });
+                });
+                
+                document.querySelectorAll('.quantity-btn.decrease').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const productId = parseInt(this.getAttribute('data-id'));
+                        decreaseQuantity(productId);
+                    });
+                });
+                
+                // Add event listeners to remove buttons
+                document.querySelectorAll('.remove-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const productId = parseInt(this.getAttribute('data-id'));
+                        removeFromCart(productId);
+                    });
+                });
+            }
+            
+            // Update cart total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('cartTotal').textContent = `₹${total.toLocaleString()}`;
+        }
+
+        // Function to increase quantity
+        function increaseQuantity(productId) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += 1;
+                updateCartUI();
+            }
+        }
+
+        // Function to decrease quantity
+        function decreaseQuantity(productId) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                if (item.quantity > 1) {
+                    item.quantity -= 1;
+                } else {
+                    // If quantity is 1, remove the item
+                    removeFromCart(productId);
+                    return;
+                }
+                updateCartUI();
+            }
+        }
+
+        // Function to remove item from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        // Function to show success message
+        function showSuccessMessage() {
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 2000);
+        }
+
+        // Function to filter products by category
+        function filterProducts(category) {
+            if (category === 'all') {
+                displayProducts(products);
+                document.getElementById('categoryTitle').textContent = '🌟 All Products';
+                document.getElementById('categoryDescription').textContent = 'Browse our complete collection of Electronics and Home Appliances';
+            } else {
+                const filteredProducts = products.filter(product => product.category === category);
+                displayProducts(filteredProducts);
+                
+                // Update category title
+                const categoryTitles = {
+                    'smartphone': '📱 Smartphones',
+                    'laptop': '💻 Laptops',
+                    'television': '📺 Televisions',
+                    'camera': '📷 Cameras',
+                    'gaming': '🎮 Gaming',
+                    'audio': '🎧 Audio',
+                    'refrigerator': '❄️ Refrigerators',
+                    'washing': '🌀 Washing Machines',
+                    'air conditioner': '🔥 Air Conditioners',
+                    'kitchen': '🍳 Kitchen Appliances',
+                    'cleaning': '🧹 Cleaning'
+                };
+                
+                document.getElementById('categoryTitle').textContent = categoryTitles[category];
+                document.getElementById('categoryDescription').textContent = `Browse our ${categoryTitles[category]} collection`;
+            }
+        }
+
+        // Function to search products
+        function searchProducts(query) {
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(query.toLowerCase())
+            );
+            
+            displayProducts(filteredProducts);
+            
+            if (filteredProducts.length === 0) {
+                document.getElementById('categoryTitle').textContent = '🔍 Search Results';
+                document.getElementById('categoryDescription').textContent = `No products found for "${query}"`;
+            } else {
+                document.getElementById('categoryTitle').textContent = '🔍 Search Results';
+                document.getElementById('categoryDescription').textContent = `Found ${filteredProducts.length} product(s) for "${query}"`;
+            }
+        }
+
+        // Function to handle payment method selection
+        function selectPaymentMethod(method) {
+            // Hide all payment details
+            document.querySelectorAll('.payment-details').forEach(detail => {
+                detail.classList.remove('active');
+            });
+            
+            // Show selected payment details
+            document.getElementById(`${method}Details`).classList.add('active');
+            
+            // Update selected style
+            document.querySelectorAll('.payment-method').forEach(pm => {
+                pm.classList.remove('selected');
+            });
+            document.querySelector(`.payment-method[data-method="${method}"]`).classList.add('selected');
+        }
+
+        // Function to validate customer details
+        function validateCustomerDetails() {
+            const name = document.getElementById('customerName').value;
+            const email = document.getElementById('customerEmail').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('customerAddress').value;
+            const city = document.getElementById('customerCity').value;
+            const state = document.getElementById('customerState').value;
+            const pincode = document.getElementById('customerPincode').value;
+            
+            if (!name || !email || !phone || !address || !city || !state || !pincode) {
+                alert('Please fill all required fields');
+                return false;
+            }
+            
+            // Simple email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address');
+                return false;
+            }
+            
+            // Simple phone validation
+            const phoneRegex = /^\d{10}$/;
+            if (!phoneRegex.test(phone)) {
+                alert('Please enter a valid 10-digit phone number');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Function to process payment
+        function processPayment() {
+            // Generate random order ID
+            const orderId = Math.floor(10000 + Math.random() * 90000);
+            document.getElementById('orderId').textContent = orderId;
+            
+            // Get customer details for order confirmation
+            const customerName = document.getElementById('customerName').value;
+            const customerAddress = document.getElementById('customerAddress').value;
+            const customerCity = document.getElementById('customerCity').value;
+            const customerState = document.getElementById('customerState').value;
+            
+            document.getElementById('deliveryAddress').textContent = 
+                `${customerName}, ${customerAddress}, ${customerCity}, ${customerState}`;
+            
+            // Close payment modal and show success
+            document.getElementById('paymentModal').style.display = 'none';
+            document.getElementById('orderSuccessModal').style.display = 'flex';
+            
+            // Clear cart after successful payment
+            cart = [];
+            updateCartUI();
+            
+            // Reset customer form
+            document.getElementById('customerModal').querySelector('form').reset();
+        }
+
+        // Function to toggle category expansion
+        function toggleCategory(categoryHeader) {
+            categoryHeader.classList.toggle('collapsed');
+        }
+
+        // Initialize the page when it loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Display all products initially
+            displayProducts(products);
+            
+            // Add event listeners to category links
+            document.querySelectorAll('.subcategory-list a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const category = this.getAttribute('data-category');
+                    filterProducts(category);
+                });
+            });
+            
+            // Add event listener to all products link
+            document.querySelector('.main-category-header[data-category="all"]').addEventListener('click', function(e) {
+                e.preventDefault();
+                filterProducts('all');
+            });
+            
+            // Add event listeners to category headers for toggling
+            document.querySelectorAll('.main-category-header:not([data-category])').forEach(header => {
+                header.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    toggleCategory(this);
+                });
+            });
+            
+            // Add event listener to search button
+            document.getElementById('searchButton').addEventListener('click', function() {
+                const query = document.getElementById('searchInput').value;
+                if (query.trim() !== '') {
+                    searchProducts(query);
+                }
+            });
+            
+            // Add event listener to search input for Enter key
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const query = this.value;
+                    if (query.trim() !== '') {
+                        searchProducts(query);
+                    }
+                }
+            });
+            
+            // Add event listener to home link
+            document.getElementById('homeLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                displayProducts(products);
+                document.getElementById('categoryTitle').textContent = '🌟 All Products';
+                document.getElementById('categoryDescription').textContent = 'Browse our complete collection of Electronics and Home Appliances';
+                document.getElementById('searchInput').value = '';
+            });
+            
+            // Add event listeners to cart modal
+            document.getElementById('cartLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('cartModal').style.display = 'flex';
+            });
+            
+            document.getElementById('closeCart').addEventListener('click', function() {
+                document.getElementById('cartModal').style.display = 'none';
+            });
+            
+            document.getElementById('checkoutButton').addEventListener('click', function() {
+                if (cart.length > 0) {
+                    currentFlow = 'checkout';
+                    document.getElementById('cartModal').style.display = 'none';
+                    document.getElementById('customerModal').style.display = 'flex';
+                } else {
+                    alert('Your cart is empty. Please add some products first.');
+                }
+            });
+            
+            // Add event listeners to customer modal
+            document.getElementById('closeCustomer').addEventListener('click', function() {
+                document.getElementById('customerModal').style.display = 'none';
+            });
+            
+            document.getElementById('backToCartFromCustomer').addEventListener('click', function() {
+                document.getElementById('customerModal').style.display = 'none';
+                if (currentFlow === 'checkout') {
+                    document.getElementById('cartModal').style.display = 'flex';
+                }
+            });
+            
+            document.getElementById('proceedToPayment').addEventListener('click', function() {
+                if (validateCustomerDetails()) {
+                    document.getElementById('customerModal').style.display = 'none';
+                    document.getElementById('paymentModal').style.display = 'flex';
+                }
+            });
+            
+            // Add event listeners to payment modal
+            document.getElementById('closePayment').addEventListener('click', function() {
+                document.getElementById('paymentModal').style.display = 'none';
+            });
+            
+            document.getElementById('backToCustomer').addEventListener('click', function() {
+                document.getElementById('paymentModal').style.display = 'none';
+                document.getElementById('customerModal').style.display = 'flex';
+            });
+            
+            document.getElementById('payNowButton').addEventListener('click', function() {
+                processPayment();
+            });
+            
+            // Add event listeners to payment methods
+            document.querySelectorAll('.payment-method').forEach(method => {
+                method.addEventListener('click', function() {
+                    const methodType = this.getAttribute('data-method');
+                    selectPaymentMethod(methodType);
+                });
+            });
+            
+            // Add event listener to continue shopping button
+            document.getElementById('continueShopping').addEventListener('click', function() {
+                document.getElementById('orderSuccessModal').style.display = 'none';
+                displayProducts(products);
+                document.getElementById('categoryTitle').textContent = '🌟 All Products';
+                document.getElementById('categoryDescription').textContent = 'Browse our complete collection of Electronics and Home Appliances';
+            });
+            
+            // Close modals when clicking outside
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
